@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZonaBola - Portal Sepak Bola Terkini</title>
+    
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Memuat Font Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tailwind untuk menggunakan font Inter -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Navbar / Navigasi Utama -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-slate-950/85 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        <!-- Ikon Bola SVG -->
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                            <path d="M2 12h20"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">Zona<span class="text-emerald-400">Bola</span></span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#beranda" class="hover:text-emerald-400 transition-colors">Beranda</a>
+                    <a href="#jadwal" class="hover:text-emerald-400 transition-colors">Jadwal</a>
+                    <a href="#klasemen" class="hover:text-emerald-400 transition-colors">Klasemen</a>
+                    <a href="#berita" class="hover:text-emerald-400 transition-colors">Berita</a>
+                    <a href="#kuis" class="hover:text-emerald-400 transition-colors">Kuis Bola</a>
+                </nav>
+
+                <!-- Tombol Aksi & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#berita" class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold text-sm transition-colors shadow-lg shadow-emerald-500/20">
+                        Update Terkini
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 py-4 space-y-2">
+            <a href="#beranda" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-emerald-400 font-medium">Beranda</a>
+            <a href="#jadwal" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-emerald-400 font-medium">Jadwal Pertandingan</a>
+            <a href="#klasemen" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-emerald-400 font-medium">Klasemen Liga</a>
+            <a href="#berita" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-emerald-400 font-medium">Berita Terkini</a>
+            <a href="#kuis" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-emerald-400 font-medium">Kuis Bola</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="beranda" class="relative overflow-hidden py-12 sm:py-20">
+            <!-- Efek Cahaya Latar -->
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] bg-emerald-500/15 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Teks Hero -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Musim 2026/2027 Sedang Berlangsung
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                            Semua Tentang <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Sepak Bola</span> dalam Satu Tempat.
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
+                            Ikuti perkembangan skor langsung, jadwal pertandingan liga top dunia dan Liga 1 Indonesia, klasemen terbaru, serta berita eksklusif dari lapangan hijau.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <a href="#jadwal" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/25">
+                                Lihat Jadwal Hari Ini
+                            </a>
+                            <a href="#klasemen" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm transition-all">
+                                Cek Klasemen
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Pertandingan Utama (Featured Match) -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                            <div class="flex items-center justify-between text-xs font-semibold text-slate-400 mb-6">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400">LIGA CHAMPIONS</span>
+                                <span class="flex items-center gap-1.5 text-rose-400">
+                                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                                    LIVE 74'
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-4 my-4">
+                                <!-- Tim Kandang -->
+                                <div class="flex flex-col items-center text-center w-1/3">
+                                    <div class="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl font-black text-white mb-3 shadow-inner">
+                                        RMA
+                                    </div>
+                                    <span class="font-bold text-sm sm:text-base text-white">Real Madrid</span>
+                                    <span class="text-xs text-slate-400">Kandang</span>
+                                </div>
+
+                                <!-- Skor -->
+                                <div class="flex flex-col items-center w-1/3">
+                                    <div class="text-4xl sm:text-5xl font-black tracking-tight text-white">
+                                        2 <span class="text-slate-600">-</span> 1
+                                    </div>
+                                    <span class="text-xs text-emerald-400 font-medium mt-2">Santiago Bernabéu</span>
+                                </div>
+
+                                <!-- Tim Tandang -->
+                                <div class="flex flex-col items-center text-center w-1/3">
+                                    <div class="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl font-black text-sky-400 mb-3 shadow-inner">
+                                        MCI
+                                    </div>
+                                    <span class="font-bold text-sm sm:text-base text-white">Man City</span>
+                                    <span class="text-xs text-slate-400">Tandang</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                                <span>Gol: Vinícius Jr (18', 62')</span>
+                                <span>Haaland (41')</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jadwal Pertandingan -->
+        <section id="jadwal" class="py-12 sm:py-16 border-t border-slate-900 bg-slate-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Jadwal Pertandingan</h2>
+                        <p class="text-sm text-slate-400 mt-1">Pilih liga untuk melihat jadwal pertandingan mendatang.</p>
+                    </div>
+                    <!-- Filter Liga -->
+                    <div class="flex flex-wrap gap-2" id="league-filters">
+                        <button data-league="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition-colors">Semua</button>
+                        <button data-league="Liga 1" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-emerald-500/50 transition-colors">Liga 1</button>
+                        <button data-league="Premier League" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-emerald-500/50 transition-colors">Premier League</button>
+                        <button data-league="La Liga" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-emerald-500/50 transition-colors">La Liga</button>
+                    </div>
+                </div>
+
+                <!-- Grid Jadwal -->
+                <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Konten diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Klasemen Liga -->
+        <section id="klasemen" class="py-12 sm:py-16 border-t border-slate-900 bg-slate-900/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Klasemen Sementara</h2>
+                    <p class="text-sm text-slate-400 mt-1">Peringkat 5 besar Liga 1 Indonesia musim ini.</p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-800/70 text-slate-400 text-xs uppercase tracking-wider">
+                                    <th class="py-4 px-5 font-semibold">Pos</th>
+                                    <th class="py-4 px-5 font-semibold">Klub</th>
+                                    <th class="py-4 px-4 font-semibold text-center">M</th>
+                                    <th class="py-4 px-4 font-semibold text-center">Mng</th>
+                                    <th class="py-4 px-4 font-semibold text-center">S</th>
+                                    <th class="py-4 px-4 font-semibold text-center">K</th>
+                                    <th class="py-4 px-4 font-semibold text-center">SG</th>
+                                    <th class="py-4 px-5 font-semibold text-right text-emerald-400">Poin</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-sm">
+                                <tr class="hover:bg-slate-800/40 transition-colors">
+                                    <td class="py-4 px-5 font-bold text-emerald-400">1</td>
+                                    <td class="py-4 px-5 font-semibold text-white">Persib Bandung</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">24</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">16</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">6</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">2</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">+24</td>
+                                    <td class="py-4 px-5 text-right font-extrabold text-white">54</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/40 transition-colors">
+                                    <td class="py-4 px-5 font-bold text-emerald-400">2</td>
+                                    <td class="py-4 px-5 font-semibold text-white">Persija Jakarta</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">24</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">15</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">5</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">4</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">+19</td>
+                                    <td class="py-4 px-5 text-right font-extrabold text-white">50</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/40 transition-colors">
+                                    <td class="py-4 px-5 font-bold text-slate-400">3</td>
+                                    <td class="py-4 px-5 font-semibold text-white">Persebaya Surabaya</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">24</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">14</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">5</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">5</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">+14</td>
+                                    <td class="py-4 px-5 text-right font-extrabold text-white">47</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/40 transition-colors">
+                                    <td class="py-4 px-5 font-bold text-slate-400">4</td>
+                                    <td class="py-4 px-5 font-semibold text-white">Bali United</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">24</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">12</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">7</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">5</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">+11</td>
+                                    <td class="py-4 px-5 text-right font-extrabold text-white">43</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/40 transition-colors">
+                                    <td class="py-4 px-5 font-bold text-slate-400">5</td>
+                                    <td class="py-4 px-5 font-semibold text-white">PSM Makassar</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">24</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">11</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">8</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">5</td>
+                                    <td class="py-4 px-4 text-center text-slate-300">+9</td>
+                                    <td class="py-4 px-5 text-right font-extrabold text-white">41</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Berita Terkini -->
+        <section id="berita" class="py-12 sm:py-16 border-t border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Berita Terkini</h2>
+                    <p class="text-sm text-slate-400 mt-1">Klik kartu berita untuk membaca artikel selengkapnya.</p>
+                </div>
+
+                <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Kartu berita diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Kuis Singkat Sepak Bola -->
+        <section id="kuis" class="py-12 sm:py-16 border-t border-slate-900 bg-slate-900/30">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold">KUIS HARIAN</span>
+                        <span class="text-xs text-slate-400">Uji Pengetahuanmu</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-6">
+                        Negara manakah yang memenangkan Piala Dunia FIFA terbanyak sepanjang sejarah?
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quiz-options">
+                        <button onclick="checkQuiz('Jerman', false)" class="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-medium text-slate-200 transition-all">A. Jerman</button>
+                        <button onclick="checkQuiz('Brasil', true)" class="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-medium text-slate-200 transition-all">B. Brasil</button>
+                        <button onclick="checkQuiz('Argentina', false)" class="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-medium text-slate-200 transition-all">C. Argentina</button>
+                        <button onclick="checkQuiz('Italia', false)" class="p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left font-medium text-slate-200 transition-all">D. Italia</button>
+                    </div>
+                    <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl text-sm font-medium"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-lg font-extrabold text-white">Zona<span class="text-emerald-400">Bola</span></span>
+                <span class="text-slate-600">|</span>
+                <span class="text-xs text-slate-400">&copy; 2026 ZonaBola Indonesia. Semua hak dilindungi.</span>
+            </div>
+            <div class="flex gap-6 text-xs text-slate-400">
+                <a href="#beranda" class="hover:text-emerald-400 transition-colors">Beranda</a>
+                <a href="#jadwal" class="hover:text-emerald-400 transition-colors">Jadwal</a>
+                <a href="#berita" class="hover:text-emerald-400 transition-colors">Berita</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Pembaca Berita -->
+    <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="relative">
+                <img id="modal-img" src="" alt="Gambar Berita" class="w-full h-56 sm:h-64 object-cover">
+                <button id="close-modal" aria-label="Tutup" class="absolute top-4 right-4 p-2 rounded-full bg-slate-950/70 text-white hover:bg-slate-900 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold"></span>
+                <h3 id="modal-title" class="text-2xl font-bold text-white leading-snug"></h3>
+                <p id="modal-content" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // 1. Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Data Jadwal Pertandingan
+        const matches = [
+            { league: 'Liga 1', home: 'Persib Bandung', away: 'Persija Jakarta', time: 'Sabtu, 19:00 WIB', stadium: 'Gelora Bandung Lautan Api' },
+            { league: 'Premier League', home: 'Arsenal', away: 'Liverpool', time: 'Minggu, 22:30 WIB', stadium: 'Emirates Stadium' },
+            { league: 'La Liga', home: 'Barcelona', away: 'Atlético Madrid', time: 'Senin, 02:00 WIB', stadium: 'Spotify Camp Nou' },
+            { league: 'Liga 1', home: 'Persebaya', away: 'Bali United', time: 'Minggu, 15:30 WIB', stadium: 'Gelora Bung Tomo' },
+            { league: 'Premier League', home: 'Chelsea', away: 'Man United', time: 'Sabtu, 23:30 WIB', stadium: 'Stamford Bridge' },
+            { league: 'La Liga', home: 'Real Betis', away: 'Sevilla', time: 'Minggu, 00:30 WIB', stadium: 'Benito Villamarín' }
+        ];
+
+        const scheduleGrid = document.getElementById('schedule-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderMatches(filterLeague) {
+            scheduleGrid.innerHTML = '';
+            const filtered = filterLeague === 'all' ? matches : matches.filter(m => m.league === filterLeague);
+            
+            filtered.forEach(match => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-emerald-500/40 transition-all';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-xs mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-400 font-semibold">${match.league}</span>
+                        <span class="text-slate-400">${match.time}</span>
+                    </div>
+                    <div class="flex items-center justify-between font-bold text-white text-base mb-3">
+                        <span>${match.home}</span>
+                        <span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-400">VS</span>
+                        <span class="text-right">${match.away}</span>
+                    </div>
+                    <div class="text-xs text-slate-500 pt-3 border-t border-slate-800/80">
+                        Stadion: ${match.stadium}
+                    </div>
+                `;
+                scheduleGrid.appendChild(card);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-emerald-500', 'text-slate-950');
+                    b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                });
+                btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                btn.classList.add('bg-emerald-500', 'text-slate-950');
+                renderMatches(btn.dataset.league);
+            });
+        });
+
+        // Render awal jadwal
+        renderMatches('all');
+
+        // 3. Data Berita & Modal Reader
+        const newsData = [
+            {
+                category: 'TIMNAS INDONESIA',
+                title: 'Skuad Garuda Siap Hadapi Kualifikasi Putaran Berikutnya',
+                summary: 'Persiapan matang terus dilakukan pelatih bersama para pemain lokal dan diaspora.',
+                content: 'Tim Nasional Indonesia menunjukkan perkembangan signifikan dalam sesi latihan terakhir. Dengan kombinasi pemain muda berbakat dari Liga 1 dan pemain yang berkarier di Eropa, target meraih poin penuh di laga kandang menjadi prioritas utama bulan ini.',
+                img: 'https://placehold.co/600x400/064e3b/34d399?text=Timnas+Garuda'
+            },
+            {
+                category: 'LIGA EROPA',
+                title: 'Persaingan Ketat Papan Atas Premier League Memasuki Pekan Krusial',
+                summary: 'Selisih poin tipis membuat tiga tim teratas saling sikut demi trofi juara.',
+                content: 'Persaingan memperebutkan gelar juara Liga Inggris musim ini berlangsung sangat sengit. Arsenal, Liverpool, dan Manchester City hanya terpaut beberapa poin saja, menjadikan setiap pertandingan di sisa musim layaknya partai final.',
+                img: 'https://placehold.co/600x400/0f172a/38bdf8?text=Premier+League'
+            },
+            {
+                category: 'BURSA TRANSFER',
+                title: 'Rumor Transfer: Bintang Muda Amerika Selatan Jadi Rebutan Klub Besar',
+                summary: 'Beberapa klub raksasa Eropa mulai memantau talenta berusia 19 tahun tersebut.',
+                content: 'Penampilan impresif di kompetisi domestik dan turnamen kontinental membuat harga pasar sang gelandang serang melonjak tajam. Jendela transfer mendatang diprediksi akan menjadi panggung negosiasi yang menarik.',
+                img: 'https://placehold.co/600x400/1e1b4b/a78bfa?text=Bursa+Transfer'
+            }
+        ];
+
+        const newsGrid = document.getElementById('news-grid');
+        const modal = document.getElementById('news-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        newsData.forEach((item, index) => {
+            const card = document.createElement('article');
+            card.className = 'bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-emerald-500/40 transition-all cursor-pointer group flex flex-col';
+            card.innerHTML = `
+                <div class="overflow-hidden h-48">
+                    <img src="${item.img}" onerror="this.src='https://placehold.co/600x400/1e293b/94a3b8?text=Berita+Bola'" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-400">${item.category}</span>
+                        <h3 class="text-lg font-bold text-white mt-2 mb-2 group-hover:text-emerald-400 transition-colors">${item.title}</h3>
+                        <p class="text-sm text-slate-400 line-clamp-2">${item.summary}</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 mt-4">
+                        Baca Selengkapnya &rarr;
+                    </span>
+                </div>
+            `;
+            card.addEventListener('click', () => openNewsModal(index));
+            newsGrid.appendChild(card);
+        });
+
+        function openNewsModal(index) {
+            const item = newsData[index];
+            document.getElementById('modal-img').src = item.img;
+            document.getElementById('modal-category').textContent = item.category;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-content').textContent = item.content;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        });
+
+        // 4. Logika Kuis Interaktif
+        function checkQuiz(answer, isCorrect) {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-300', 'bg-rose-500/15', 'text-rose-300');
+            
+            if (isCorrect) {
+                feedback.classList.add('bg-emerald-500/15', 'text-emerald-300');
+                feedback.textContent = `Benar! ${answer} adalah pemegang rekor juara Piala Dunia terbanyak dengan 5 trofi.`;
+            } else {
+                feedback.classList.add('bg-rose-500/15', 'text-rose-300');
+                feedback.textContent = `Kurang tepat! ${answer} bukan pemegang rekor terbanyak. Coba pilih jawaban lain.`;
+            }
+        }
+    </script>
+</body>
+</html>
